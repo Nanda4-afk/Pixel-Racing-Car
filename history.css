@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(180deg, #0b2230, #123644);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.road-background {
+    position: absolute;
+    width: 600px;
+    height: 100%;
+    background: #5b7c99;
+    border-left: 30px solid #7ba3d9;
+    border-right: 30px solid #7ba3d9;
+    z-index: 0;
+}
+
+.topbar {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 20;
+}
+
+.topbar button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    background: #a0e0ff;
+    color: #012;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+}
+
+.history-container {
+    position: relative;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.85);
+    border: 4px solid #333;
+    padding: 30px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    max-height: 85vh;
+    overflow: visible;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #333;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    font-family: 'Courier New', monospace;
+    transition: color 0.3s;
+}
+
+.tab-btn .icon {
+    margin-right: 8px;
+}
+
+.tab-btn.active {
+    color: #a0e0ff;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #a0e0ff;
+}
+
+.tab-content {
+    display: none;
+    position: relative;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Fade effect di bottom untuk indikator scroll */
+.tab-content::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tab-content.has-scroll::after {
+    opacity: 1;
+}
+
+.loading-spinner {
+    text-align: center;
+    color: #a0e0ff;
+    padding: 40px;
+    font-size: 18px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #888;
+    padding: 60px 20px;
+    font-size: 16px;
+}
+
+/* Leaderboard Styles */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    scroll-behavior: smooth;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(20, 40, 70, 0.6);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #333;
+    transition: all 0.3s;
+}
+
+.leaderboard-item:hover {
+    background: rgba(20, 40, 70, 0.8);
+    border-color: #a0e0ff;
+}
+
+.leaderboard-item.top1 {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.leaderboard-item.top2 {
+    border-color: #c0c0c0;
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.leaderboard-item.top3 {
+    border-color: #cd7f32;
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.rank {
+    font-size: 24px;
+    font-weight: bold;
+    color: #a0e0ff;
+    min-width: 40px;
+    text-align: center;
+}
+
+.leaderboard-item.top1 .rank {
+    color: #ffd700;
+}
+
+.leaderboard-item.top2 .rank {
+    color: #c0c0c0;
+}
+
+.leaderboard-item.top3 .rank {
+    color: #cd7f32;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.player-stats {
+    font-size: 13px;
+    color: #888;
+}
+
+.score-display {
+    text-align: right;
+}
+
+.score-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f0;
+    margin-bottom: 2px;
+}
+
+.score-time {
+    font-size: 12px;
+    color: #ffea6b;
+}
+
+/* History Styles */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    scroll-behavior: smooth;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 40, 70, 0.6);
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    transition: all 0.3s;
+}
+
+.history-item:hover {
+    background: rgba(20, 40, 70, 0.8);
+    border-color: #555;
+}
+
+.history-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-username {
+    font-size: 16px;
+    font-weight: bold;
+    color: #a0e0ff;
+    min-width: 120px;
+}
+
+.history-date {
+    font-size: 13px;
+    color: #888;
+}
+
+.history-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.history-score {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0f0;
+}
+
+.history-time {
+    font-size: 14px;
+    color: #ffea6b;
+}
+
+/* Scrollbar styling */
+.leaderboard-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar,
+.history-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.leaderboard-list::-webkit-scrollbar-track,
+.history-list::-webkit-scrollbar-track,
+.history-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb,
+.history-container::-webkit-scrollbar-thumb {
+    background: #a0e0ff;
+    border-radius: 4px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb:hover,
+.history-list::-webkit-scrollbar-thumb:hover,
+.history-container::-webkit-scrollbar-thumb:hover {
+    background: #8cd0ff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .history-container {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .tab-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .tab-btn .icon {
+        display: none;
+    }
+
+    .leaderboard-item {
+        padding: 12px;
+    }
+
+    .rank {
+        font-size: 20px;
+        min-width: 35px;
+    }
+
+    .player-name {
+        font-size: 16px;
+    }
+
+    .score-value {
+        font-size: 20px;
+    }
+
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .history-left {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .history-username {
+        min-width: auto;
+    }
+
+    .history-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

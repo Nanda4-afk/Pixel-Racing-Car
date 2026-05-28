@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History & Leaderboard - Pixel Racing</title>
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+    <div class="road-background"></div>
+
+    <div class="topbar">
+        <button id="backToMenu">BACK TO MENU</button>
+    </div>
+
+    <div class="history-container">
+        <h1 class="page-title">LEADERBOARD & HISTORY</h1>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="leaderboard">
+                <span class="icon">🏆</span> LEADERBOARD
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <span class="icon">📜</span> RECENT GAMES
+            </button>
+        </div>
+
+        <!-- Leaderboard Tab -->
+        <div class="tab-content active" id="leaderboard">
+            <div class="loading-spinner" id="leaderboardLoading">Loading...</div>
+            <div class="leaderboard-list" id="leaderboardList"></div>
+            <div class="empty-state" id="leaderboardEmpty" style="display: none;">
+                <p>Belum ada data leaderboard</p>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="history">
+            <div class="loading-spinner" id="historyLoading">Loading...</div>
+            <div class="history-list" id="historyList"></div>
+            <div class="empty-state" id="historyEmpty" style="display: none;">
+                <p>Belum ada riwayat permainan</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="history.js"></script>
+</body>
+
+</html>

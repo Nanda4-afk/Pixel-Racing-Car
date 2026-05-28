@@ -1,0 +1,92 @@
+:root {
+  --bg1: #0b2230;
+  --bg2: #123644;
+  --card: #0f2933;
+  --accent: #a0e0ff
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Courier, monospace;
+  
+  /* Background dengan foto */
+  background-image: url('background-login-dan-register.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  
+  color: #fff
+}
+
+/* Optional: Tambahkan overlay gelap agar teks lebih mudah dibaca */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.172);
+  z-index: -1;
+}
+
+.card {
+  width: 500px;
+  padding: 60px;
+  border-radius: 8px;
+  background: rgb(255, 255, 255);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 22px;
+  color: #ff8000;
+  margin-bottom: 8px;
+  text-align: center
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid rgb(0, 0, 0);
+  background: white;
+  color: #fff
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px
+}
+
+button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: rgb(0, 106, 0);
+  color: rgb(255, 255, 255);
+  cursor: pointer
+}
+
+.link {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ff8000;
+  text-align: center;
+  cursor: pointer
+}

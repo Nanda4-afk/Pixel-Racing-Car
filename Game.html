@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pixel Racing Game</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+    <div id="gameContainer" role="application" aria-label="Pixel racing game">
+        <button id="backToMenu" aria-label="Kembali ke menu">Menu</button>
+
+        <div class="right-stack" aria-live="polite">
+            <button id="highBtn" class="panel" aria-label="High score">High: 0</button>
+            <div id="currentOverlay" class="panel">Score: 0</div>
+            <div id="timerOverlay" class="panel">Time: 0:00</div>
+        </div>
+
+        <button id="retryBtnBottom" aria-label="Ulangi permainan">RESTART GAME</button>
+
+        <div class="loading" id="loading">Loading assets...</div>
+        <canvas id="gameCanvas" width="400" height="600" tabindex="0"></canvas>
+    </div>
+
+    <script>
+        console.log('HTML loaded, trying to load game.js...');
+    </script>
+    <script src="game.js"></script>
+    <script>
+        console.log('After game.js script tag');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: "Courier New", monospace;
+    overflow: hidden
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw !important;
+    height: 100vh !important;
+    image-rendering: pixelated;
+    background: #000
+}
+
+#backToMenu {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 30;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    border: none;
+    cursor: pointer
+}
+
+/* right stack contains High, Score and Time */
+.right-stack {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end
+}
+
+.panel {
+    background: rgba(43, 41, 80, 0.95);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 120px;
+    text-align: right;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5)
+}
+
+/* samakan warna teks High dengan Score */
+#highBtn {
+    color: #A0E0FF;
+    cursor: pointer;
+    border: none;
+    background: rgba(43, 41, 80, 0.95);
+    padding: 6px 12px;
+    text-align: right;
+}
+
+#currentOverlay {
+    color: #A0E0FF
+}
+
+#timerOverlay {
+    color: #FFEA6B
+}
+
+/* bottom retry button */
+body #gameContainer button#retryBtnBottom {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 45;
+    padding: 12px 26px;
+    border-radius: 8px;
+    border: none;
+    background: #30216f !important;  /* Warna ungu */
+    color: #fff !important;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+    display: none;
+}
+
+body #gameContainer button#retryBtnBottom:hover {
+    transform: translateX(-50%) translateY(-2px);
+    background: #3d2a8f !important;
+}
+
+body #gameContainer button#retryBtnBottom:active {
+    transform: translateX(-50%) translateY(0);
+    background: #251652 !important;
+}
+
+.loading {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    z-index: 10;
+    font-size: 18px
+}

@@ -1,0 +1,143 @@
+/* Popup Notification Styles */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.popup-box {
+    background: linear-gradient(135deg, #1a2530 0%, #0f1923 100%);
+    border: 3px solid #a0e0ff;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+    font-family: 'Courier New', monospace;
+}
+
+.popup-overlay.show .popup-box {
+    transform: scale(1);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.popup-icon {
+    font-size: 32px;
+}
+
+.popup-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.popup-message {
+    color: #cfe6ff;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.popup-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.popup-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+}
+
+.popup-btn-primary {
+    background: #a0e0ff;
+    color: #012;
+}
+
+.popup-btn-primary:hover {
+    background: #b8ebff;
+    transform: translateY(-2px);
+}
+
+.popup-btn-secondary {
+    background: #333;
+    color: #fff;
+    border: 2px solid #555;
+}
+
+.popup-btn-secondary:hover {
+    background: #444;
+    border-color: #777;
+}
+
+.popup-btn-danger {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.popup-btn-danger:hover {
+    background: #c0392b;
+}
+
+/* Success/Error/Warning variants */
+.popup-box.success {
+    border-color: #2ecc71;
+}
+
+.popup-box.success .popup-icon {
+    color: #2ecc71;
+}
+
+.popup-box.error {
+    border-color: #e74c3c;
+}
+
+.popup-box.error .popup-icon {
+    color: #e74c3c;
+}
+
+.popup-box.warning {
+    border-color: #f39c12;
+}
+
+.popup-box.warning .popup-icon {
+    color: #f39c12;
+}
+
+.popup-box.info {
+    border-color: #3498db;
+}
+
+.popup-box.info .popup-icon {
+    color: #3498db;
+}

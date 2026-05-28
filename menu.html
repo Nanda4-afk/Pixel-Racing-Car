@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Racing Game - Main Menu</title>
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="popup-notification.css">
+</head>
+
+<body>
+  <div class="road-background"></div>
+
+  <div class="topbar" id="topbar">
+    <button id="btnLogin">LOGIN</button>
+  </div>
+
+  <div class="menu-container" role="main" aria-label="Main menu">
+    <h1 class="game-title">PIXEL RACING GAME</h1>
+    <p class="subtitle">ARCADE STYLE</p>
+
+    <div class="menu-buttons">
+      <button class="menu-btn primary" onclick="startGame()">START GAME</button>
+      <button class="menu-btn" onclick="showControls()">CONTROLS</button>
+      <button class="menu-btn" onclick="showHistory()">HISTORY</button>
+      <button class="menu-btn" onclick="clearHighScore()">RESET HIGH SCORE</button>
+    </div>
+
+    <div class="stats" aria-hidden="false">
+      <div>
+        <div class="stat-label">HIGH SCORE</div>
+        <div class="stat-value" id="highScore">0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+  <script src="menu.js"></script>
+</body>
+
+</html>
